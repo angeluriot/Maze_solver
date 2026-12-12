@@ -1,0 +1,16 @@
+name: Build image
+
+on:
+  push:
+    branches:
+      - master
+  workflow_dispatch:
+
+jobs:
+  build:
+    permissions:
+      contents: read
+      packages: write
+    uses: angeluriot/infra/.github/workflows/build-image.yml@main
+    with:
+      image: maze_solver
